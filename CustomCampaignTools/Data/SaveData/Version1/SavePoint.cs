@@ -70,16 +70,11 @@ public partial class CampaignSaveData
 
         public void LoadContinue(LevelCrateReference loadScene)
         {
-            LoadContinue(loadScene.Barcode);
-        }
-
-        public void LoadContinue(Barcode loadScene)
-        {
             if (!IsValid(out _)) return;
 
             SavepointFunctions.WasLastLoadByContinue = true;
 
-            FadeLoader.Load(LevelBarcode, loadScene);
+            FadeLoader.Load(new(LevelBarcode.ToBarcode()), loadScene);
 
             // Prepare things to happen on next load
             AmmoInventoryPatches.OnNextAwake += (a) => Campaign.Session.saveData.LoadedSavePoint.MidLevelAmmoSave.AddToPlayer();

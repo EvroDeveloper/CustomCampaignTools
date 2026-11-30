@@ -14,10 +14,6 @@ using UnityEngine;
 
 namespace CustomCampaignTools;
 
-/// <summary>
-/// Runs stock Encounter/SpawnGroup data without calling SpawnGroup.SpawnAsync.
-/// SpawnGroup retains its normal AI bookkeeping, cleanup, and events.
-/// </summary>
 public sealed class EncounterManager
 {
     private const float SpawnResultTimeout = 30f;

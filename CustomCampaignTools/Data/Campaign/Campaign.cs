@@ -209,7 +209,7 @@ public partial class Campaign
             _sessionLocked = true;
         }
         
-        FadeLoader.Load(InitialLevel.Barcode, LoadScene.Barcode);
+        FadeLoader.Load(InitialLevel, LoadScene);
     }
 
     public static void Exit()

@@ -24,7 +24,7 @@ namespace CustomCampaignTools.SDK
             if (!Campaign.Session.saveData.LoadedSavePoint.IsValid(out bool hasSpawnPoint))
                 return;
             
-            Campaign.Session.saveData.LoadedSavePoint.LoadContinue(Campaign.Session.LoadScene);
+            Campaign.Session.saveData.LoadedSavePoint.LoadContinue(Campaign.Session);
 #endif
         }
 
