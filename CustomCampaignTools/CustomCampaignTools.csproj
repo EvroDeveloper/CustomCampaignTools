@@ -12,9 +12,9 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <LangVersion>latest</LangVersion>
-    <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -27,7 +27,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-  
+
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
@@ -69,6 +69,9 @@
     <Reference Include="Il2CppSLZ.Marrow">
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Il2CppSLZ.Marrow.dll</HintPath>
     </Reference>
+    <Reference Include="Il2CppSLZ.Serialize">
+      <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Il2CppSLZ.Serialize.dll</HintPath>
+    </Reference>
     <Reference Include="Il2CppUltEvents">
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Il2CppUltEvents.dll</HintPath>
     </Reference>
@@ -80,6 +83,9 @@
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>$(BONELAB_DIR)\MelonLoader\net6\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2CppNewtonsoft.Json">
+      <HintPath>$(BONELAB_DIR)\MelonLoader\net6\Il2CppNewtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Unity.TextMeshPro.dll</HintPath>
@@ -108,13 +114,10 @@
     <Folder Include="GameSupport/Libraries/" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Millzy.MelonModBuddy" Version="1.0.5" />
-  </ItemGroup>
 
   <PropertyGroup>
-    <ModName>CustomCampaignTools</ModName>
-    <ModVersion>1.2.0</ModVersion>
+    <ModName>$(AssemblyName)</ModName>
+    <ModVersion>$(Version)</ModVersion>
     <ModAuthor>EvroDev</ModAuthor>
     <ModDescription>Provides a wide range of Campaign Features and Tools for Modders</ModDescription>
 
@@ -122,6 +125,7 @@
     <ModReadme>$(SolutionDir)/Mod Staging/README.md</ModReadme>
 
     <AdbPushToModsFolder>false</AdbPushToModsFolder>
+    <ThunderstorePackage>false</ThunderstorePackage>
     <AndroidGamePackageName>com.StressLevelZero.BONELAB</AndroidGamePackageName>
   </PropertyGroup>
 
@@ -130,10 +134,13 @@
     <ModDependencies Include="bonelib-BoneLib-3.2.2" />
   </ItemGroup>
 
-  <PropertyGroup>
-    <PostBuildEvent Condition="'$(SkipModInstall)' != 'true' And '$(OS)' == 'Windows_NT'">copy /Y "$(TargetDir)$(AssemblyName).dll" "$(BONELAB_DIR)\Mods\$(AssemblyName).dll"</PostBuildEvent>
-    <PostBuildEvent Condition="'$(SkipModInstall)' != 'true' And '$(OS)' != 'Windows_NT'">cp "$(TargetDir)$(AssemblyName).dll" "$(BONELAB_DIR)/Mods/$(AssemblyName).dll"</PostBuildEvent>
-    <PostBuildEvent Condition="'$(SkipModInstall)' != 'true' And '$(OS)' == 'Windows_NT'">copy /Y "$(TargetDir)$(AssemblyName).dll" "$(MSBuildProjectDirectory)\..\Mod Staging\Mods\$(AssemblyName).dll"</PostBuildEvent>
-    <PostBuildEvent Condition="'$(SkipModInstall)' != 'true' And '$(OS)' != 'Windows_NT'">cp "$(TargetDir)$(AssemblyName).dll" "$(MSBuildProjectDirectory)/../Mod Staging/Mods/$(AssemblyName).dll"</PostBuildEvent>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' And '$(SkipModInstall)' != 'true'">
+    <PostBuildEvent>copy /Y "$(TargetDir)$(AssemblyName).dll" "$(BONELAB_DIR)\Mods\$(AssemblyName).dll"</PostBuildEvent>
+    <PostBuildEvent>copy /Y "$(TargetDir)$(AssemblyName).dll" "$(MSBuildProjectDirectory)\..\Mod Staging\Mods\$(AssemblyName).dll"</PostBuildEvent>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT' And '$(SkipModInstall)' != 'true'">
+    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(BONELAB_DIR)/Mods/$(AssemblyName).dll"</PostBuildEvent>
+    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(MSBuildProjectDirectory)/../Mod Staging/Mods/$(AssemblyName).dll"</PostBuildEvent>
+  </PropertyGroup>
+
 </Project>

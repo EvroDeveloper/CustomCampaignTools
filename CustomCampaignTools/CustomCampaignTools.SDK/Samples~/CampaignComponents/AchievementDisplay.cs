@@ -1,6 +1,5 @@
 #if MELONLOADER
 using Il2CppInterop.Runtime.InteropTypes.Fields;
-using Il2CppInterop.Runtime.Attributes;
 using Il2CppTMPro;
 using MelonLoader;
 #else
@@ -15,7 +14,7 @@ namespace CustomCampaignTools.SDK
 #if MELONLOADER
     [RegisterTypeInIl2Cpp]
 #else
-    [AddComponentMenu("CustomCampaignTools/Achievements/Achievement Display")]
+    [AddComponentMenu("CustomCampaignTools/Achievements/Achievement Display Group")]
 #endif
     public class AchievementDisplay : MonoBehaviour
     {

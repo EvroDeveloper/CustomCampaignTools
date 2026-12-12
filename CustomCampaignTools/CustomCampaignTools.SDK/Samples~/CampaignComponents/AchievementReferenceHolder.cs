@@ -3,6 +3,8 @@ using Il2CppInterop.Runtime.InteropTypes.Fields;
 using Il2CppInterop.Runtime.Attributes;
 using Il2CppTMPro;
 using MelonLoader;
+using System.Collections;
+using CustomCampaignTools.Utilities;
 #else
 using TMPro;
 #endif
@@ -10,6 +12,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
 
 namespace CustomCampaignTools.SDK
 {
@@ -28,24 +31,41 @@ namespace CustomCampaignTools.SDK
         public Il2CppReferenceField<TMP_Text> descriptionTMP;
         public Il2CppReferenceField<GameObject> lockIcon;
 
+        public Image AchievementIcon { get => achievementIcon.Get(); set => achievementIcon.Set(value); }
+        public TMP_Text TitleTMP { get => titleTMP.Get(); set => titleTMP.Set(value); }
+        public TMP_Text DescriptionTMP { get => descriptionTMP.Get(); set => descriptionTMP.Set(value); }
+        public GameObject LockIcon { get => lockIcon.Get(); set => lockIcon.Set(value); }
+
+        private Dictionary<AchievementData, Sprite> _cachedSprites = [];
+
         public void ShowAchievement(AchievementData achievement)
         {
             bool unlocked = Campaign.Session.saveData.UnlockedAchievements.Contains(achievement.Key);
             
-            titleTMP.Get().text = achievement.Name;
-            descriptionTMP.Get().text = unlocked ? achievement.Description : !achievement.Hidden ? achievement.Description : "???";
+            TitleTMP.text = achievement.Name;
+            DescriptionTMP.text = unlocked ? achievement.Description : !achievement.Hidden ? achievement.Description : "???";
 
-            if(lockIcon.Get() != null)
+            if(LockIcon != null)
             {
-                lockIcon.Get().SetActive(!unlocked);
+                LockIcon.SetActive(!unlocked);
             }
             
-            achievementIcon.Get().sprite = null;
-            achievement.CacheSprite((sprite) =>
+            MelonCoroutines.Start(CoShowAchievementSprite(achievement));
+            AchievementIcon.color = unlocked ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1);
+        }
+
+        private IEnumerator CoShowAchievementSprite(AchievementData achievementData)
+        {
+            AchievementIcon.sprite = null;
+
+            if (!_cachedSprites.ContainsKey(achievementData))
             {
-                achievementIcon.Get().sprite = sprite;
-            });
-            achievementIcon.Get().color = unlocked ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1);
+                yield return new AwaitTask<Texture2D>(achievementData.LoadIconTask(), out var result);
+                Sprite resultSprite = Sprite.Create(result.Value, new Rect(0, 0, result.Value.width, result.Value.height), new Vector2(0.5f, 0.5f));
+                _cachedSprites.Add(achievementData, resultSprite);
+            }
+            
+            AchievementIcon.sprite = _cachedSprites[achievementData];
         }
 #else
         [Tooltip("Image to show the achievement's Icon.")]

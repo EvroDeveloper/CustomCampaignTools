@@ -5,6 +5,7 @@ using SLZ.Marrow.Warehouse;
 using CustomCampaignTools.SDK;
 #endif
 using SimpleSerializables.Types;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
