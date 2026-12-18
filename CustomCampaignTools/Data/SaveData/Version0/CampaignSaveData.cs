@@ -9,7 +9,7 @@ public class CampaignSaveData : ISaveData
     [JsonProperty]
     public List<string> UnlockedAchievements = [];
     [JsonProperty]
-    public List<AmmoSave> LoadedAmmoSaves = [];
+    public List<AmmoSave> AmmoSaves = [];
     [JsonProperty]
     public bool DevToolsUnlocked = false;
     [JsonProperty]
@@ -25,7 +25,7 @@ public class CampaignSaveData : ISaveData
     [JsonProperty]
     public List<string> UnlockedLevels = [];
     [JsonProperty]
-    public SavePoint LoadedSavePoint = new();
+    public SavePoint SavePoint = new();
     [JsonProperty]
     public Dictionary<string, int> SavedStats = [];
     [JsonProperty]
@@ -48,7 +48,7 @@ public class CampaignSaveData : ISaveData
             FloatData = FloatData,
             InventorySaves = ConvertInventory(),
             UnlockedLevels = UnlockedLevels,
-            LoadedSavePoint = LoadedSavePoint.Convert(),
+            LoadedSavePoint = SavePoint.Convert(),
             SavedStats = SavedStats,
             LevelTimes = ConvertLevelTimes(),
             TrialTimes = ConvertTrialTimes(),
@@ -69,11 +69,11 @@ public class CampaignSaveData : ISaveData
 
     private Dictionary<string, Version1.AmmoCount> ConvertAmmo()
     {
-        if (LoadedAmmoSaves == null) return [];
+        if (AmmoSaves == null) return [];
 
         Dictionary<string, Version1.AmmoCount> SavedAmmo = [];
 
-        foreach (AmmoSave ammoSave in LoadedAmmoSaves)
+        foreach (AmmoSave ammoSave in AmmoSaves)
         {
             string levelBarcode = ammoSave.LevelBarcode?.ID;
             if (string.IsNullOrEmpty(levelBarcode) || SavedAmmo.ContainsKey(levelBarcode))

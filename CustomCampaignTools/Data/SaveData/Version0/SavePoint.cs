@@ -20,7 +20,8 @@ public class SavePoint
     public InventoryData InventoryData = new();
     public Version1.AmmoCount MidLevelAmmoSave = new();
     public List<Version1.CampaignSaveData.BarcodePosRot> BoxContainedBarcodes = [];
-    public List<int> DespawnedSpawners = [];
+    // This completely changed, used to be a list of vector 3s for whatever reason. Not gonna bother since the save gets regenerated at every save point anyway
+    // public List<int> DespawnedSpawners = [];
     public Dictionary<int, bool> ObjectEnabledSaves = [];
 
     [OnDeserialized]
@@ -42,7 +43,7 @@ public class SavePoint
             InventoryData = InventoryData?.Convert(),
             MidLevelAmmoSave = MidLevelAmmoSave,
             BoxContainedBarcodes = BoxContainedBarcodes,
-            DespawnedSpawners = DespawnedSpawners,
+            DespawnedSpawners = [],
             ObjectEnabledSaves = ObjectEnabledSaves,
         };
     }

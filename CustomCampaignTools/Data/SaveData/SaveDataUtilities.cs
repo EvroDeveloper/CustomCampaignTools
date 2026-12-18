@@ -56,8 +56,10 @@ public static class SaveDataUtilities
         }
 
         CampaignSaveData campaignSaveData = UpgradeLegacySave(saveDataToUpgrade);
-
         campaignSaveData.campaign = c;
+
+        campaignSaveData.SaveToDisk();
+
         return campaignSaveData;
     }
 

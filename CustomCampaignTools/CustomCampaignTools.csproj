@@ -84,9 +84,6 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>$(BONELAB_DIR)\MelonLoader\net6\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="Il2CppNewtonsoft.Json">
-      <HintPath>$(BONELAB_DIR)\MelonLoader\net6\Il2CppNewtonsoft.Json.dll</HintPath>
-    </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Unity.TextMeshPro.dll</HintPath>
     </Reference>
