@@ -15,6 +15,10 @@
     <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <BONELAB_DIR>/Users/evanbassett/Downloads/BONELAB</BONELAB_DIR>
+  </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
@@ -62,5 +66,9 @@
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\UnityEngine.UI.dll</HintPath>
     </Reference>
   </ItemGroup>
+
+  <PropertyGroup>
+    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "/Users/evanbassett/Unity Projects/Cloud Repositories/LabworksBoneworksPort/Assets/_MarrowAssets/_Pallets/volx4.LabWorksBoneworksPort/_VoidTakeoverSupport.txt"</PostBuildEvent>
+  </PropertyGroup>
 
 </Project>
