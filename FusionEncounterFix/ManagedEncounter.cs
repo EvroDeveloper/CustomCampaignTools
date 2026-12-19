@@ -1,8 +1,4 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using BoneLib;
-using CustomCampaignTools.Debug;
 using HarmonyLib;
 using Il2CppSLZ.Marrow.AI;
 using Il2CppSLZ.Marrow.Audio;
@@ -10,9 +6,10 @@ using Il2CppSLZ.Marrow.Interaction;
 using Il2CppSLZ.Marrow.Warehouse;
 using Il2CppSLZ.Marrow.Zones;
 using MelonLoader;
+using System.Collections;
 using UnityEngine;
 
-namespace CustomCampaignTools;
+namespace FusionEncounterFix;
 
 public sealed class EncounterManager
 {
@@ -263,7 +260,7 @@ public sealed class EncounterManager
                     {
                         if (!timeoutLogged && Time.realtimeSinceStartup >= timeoutAt)
                         {
-                            CampaignLogger.Error($"Encounter '{_encounter.name}' timed out waiting for a spawn in group {IndexOf(group)}.");
+                            // Core.LoggerInstance.Error($"Encounter '{_encounter.name}' timed out waiting for a spawn in group {IndexOf(group)}.");
                             timeoutLogged = true;
                         }
                         yield return null;
@@ -570,6 +567,7 @@ internal static class EncounterPatches
     [HarmonyPrefix]
     private static bool StartEncounterPrefix(Encounter __instance)
     {
+        if (Application.platform != RuntimePlatform.Android) return true;
         EncounterManager.StartEncounter(__instance);
         return false;
     }
@@ -578,6 +576,7 @@ internal static class EncounterPatches
     [HarmonyPrefix]
     private static bool StartEncounterWithActivatorPrefix(Encounter __instance, MarrowEntity activatorEntity)
     {
+        if (Application.platform != RuntimePlatform.Android) return true;
         EncounterManager.StartEncounter(__instance, activatorEntity);
         return false;
     }
@@ -586,6 +585,7 @@ internal static class EncounterPatches
     [HarmonyPrefix]
     private static bool PauseEncounterPrefix(Encounter __instance)
     {
+        if (Application.platform != RuntimePlatform.Android) return true;
         EncounterManager.PauseEncounter(__instance);
         return false;
     }
@@ -594,6 +594,7 @@ internal static class EncounterPatches
     [HarmonyPrefix]
     private static bool ForceStopAndResetPrefix(Encounter __instance, bool killAll)
     {
+        if (Application.platform != RuntimePlatform.Android) return true;
         EncounterManager.ForceStopAndReset(__instance, killAll);
         return false;
     }
@@ -602,22 +603,32 @@ internal static class EncounterPatches
     [HarmonyPrefix]
     private static bool ForceStopAndCompletePrefix(Encounter __instance, bool killAll)
     {
+        if (Application.platform != RuntimePlatform.Android) return true;
         EncounterManager.ForceStopAndComplete(__instance, killAll);
         return false;
     }
 
     [HarmonyPatch(nameof(Encounter.AwardGroupCompletion))]
     [HarmonyPrefix]
-    private static bool AwardGroupCompletionPrefix(Encounter __instance) =>
-        EncounterManager.RunOriginalAwardGroupCompletion(__instance);
+    private static bool AwardGroupCompletionPrefix(Encounter __instance)
+    {
+        if (Application.platform != RuntimePlatform.Android) return true;
+        return EncounterManager.RunOriginalAwardGroupCompletion(__instance);
+    }
 
     [HarmonyPatch(nameof(Encounter.CompleteEncounter))]
     [HarmonyPostfix]
-    private static void CompleteEncounterPostfix(Encounter __instance) =>
+    private static void CompleteEncounterPostfix(Encounter __instance)
+    {
+        if (Application.platform != RuntimePlatform.Android) return;
         EncounterManager.OnEncounterCompleted(__instance);
+    }
 
     [HarmonyPatch(nameof(Encounter.OnDestroy))]
     [HarmonyPrefix]
-    private static void OnDestroyPrefix(Encounter __instance) =>
+    private static void OnDestroyPrefix(Encounter __instance)
+    {
+        if (Application.platform != RuntimePlatform.Android) return;
         EncounterManager.OnEncounterDestroyed(__instance);
+    }
 }
