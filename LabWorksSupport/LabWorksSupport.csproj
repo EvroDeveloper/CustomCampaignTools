@@ -15,10 +15,6 @@
     <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <BONELAB_DIR>/Users/evanbassett/Downloads/BONELAB</BONELAB_DIR>
-  </PropertyGroup>
-
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
@@ -69,9 +65,19 @@
       <HintPath>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies\Il2CppUniTask.dll</HintPath>
     </Reference>
   </ItemGroup>
+  
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+    <SdkOutputFolder>/Users/evanbassett/Unity Projects/Cloud Repositories/LabworksBoneworksPort/Assets/_MarrowAssets/_Pallets/volx4.LabWorksBoneworksPort</SdkOutputFolder>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+    <SdkOutputFolder>C:\Users\evrom\Unity Projects\LabworksBoneworksPort\Assets\_MarrowAssets\_Pallets\volx4.LabWorksBoneworksPort</SdkOutputFolder>
+  </PropertyGroup>
 
-  <PropertyGroup>
-    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "/Users/evanbassett/Unity Projects/Cloud Repositories/LabworksBoneworksPort/Assets/_MarrowAssets/_Pallets/volx4.LabWorksBoneworksPort/_LabWorksSupport.txt"</PostBuildEvent>
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)/_LabWorksSupport.txt"</PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+    <PostBuildEvent>copy -Y "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)/_LabWorksSupport.txt"</PostBuildEvent>
   </PropertyGroup>
 
 </Project>

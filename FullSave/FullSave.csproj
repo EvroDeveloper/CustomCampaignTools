@@ -36,9 +36,11 @@
   <PropertyGroup>
     <StartupObject />
   </PropertyGroup>
-  <PropertyGroup>
+  
+  <PropertyGroup  Condition="'$(OS)' != 'Windows_NT'">
     <BONELAB_DIR>/Users/evanbassett/Downloads/BONELAB</BONELAB_DIR>
   </PropertyGroup>
+  
   <ItemGroup>
     <Compile Include="..\SimpleSerializables\**\*.cs" Link="Data\Dingus\SimpleSerializables\%(RecursiveDir)%(Filename)%(Extension)" Exclude="..\SimpleSerializables\obj\**;..\SimpleSerializables\bin\**" />
   </ItemGroup>
