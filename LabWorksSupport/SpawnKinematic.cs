@@ -59,8 +59,8 @@ namespace LabWorksSupport
             if(spawnedEntity == null) return;
             foreach(MarrowBody body in spawnedEntity.Bodies)
             {
-                body._defaultRigidbodyInfo.isKinematic = startKinematic;
-                body._rigidbody.isKinematic = startKinematic;
+                body._defaultRigidbodyInfo.isKinematic = isKinematic;
+                body._rigidbody.isKinematic = isKinematic;
             }
 #endif
         }

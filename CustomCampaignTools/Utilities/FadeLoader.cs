@@ -11,7 +11,6 @@ namespace CustomCampaignTools.Utilities;
 
 public static class FadeLoader
 {
-    public static readonly string LoadFadeBarcode = "c1534c5a-dac0-44a1-b656-6c235646584c";
     private static bool _loadInProgress = false;
 
     public static void Load(Barcode level, Barcode loadScene)
@@ -28,7 +27,11 @@ public static class FadeLoader
     {
         if(_loadInProgress) yield break;
         _loadInProgress = true;
-        yield return new AwaitTask<Poolee>(AssetSpawner.SpawnAsync(MarrowSettings.RuntimeInstance.DefaultFadeoutVfx.ToSpawnable(), Vector3.zero, Quaternion.identity, new(Vector3.one), null, true, new(0)));
+
+        Spawnable fadeoutVfx = MarrowSettings.RuntimeInstance.DefaultFadeoutVfx.ToSpawnable();
+        AssetSpawner.Register(fadeoutVfx);
+        yield return new AwaitTask<Poolee>(AssetSpawner.SpawnAsync(fadeoutVfx, Vector3.zero, Quaternion.identity, new(Vector3.one), null, true, new()));
+
         yield return new WaitForSeconds(2);
 
         if(loadScene == null || !loadScene.TryGetCrate(out _))
