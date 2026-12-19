@@ -74,10 +74,10 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
-    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)/_LabWorksSupport.txt"</PostBuildEvent>
+    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)/_$(AssemblyName).txt"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
-    <PostBuildEvent>copy -Y "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)/_LabWorksSupport.txt"</PostBuildEvent>
+    <PostBuildEvent>copy /Y "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)\_$(AssemblyName).txt"</PostBuildEvent>
   </PropertyGroup>
 
 </Project>

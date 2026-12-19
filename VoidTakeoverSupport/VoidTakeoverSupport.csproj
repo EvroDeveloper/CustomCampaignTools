@@ -15,7 +15,7 @@
     <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
   </PropertyGroup>
 
-  <PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
     <BONELAB_DIR>/Users/evanbassett/Downloads/BONELAB</BONELAB_DIR>
   </PropertyGroup>
 
@@ -67,8 +67,18 @@
     </Reference>
   </ItemGroup>
 
-  <PropertyGroup>
-    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "/Users/evanbassett/Unity Projects/Cloud Repositories/LabworksBoneworksPort/Assets/_MarrowAssets/_Pallets/volx4.LabWorksBoneworksPort/_VoidTakeoverSupport.txt"</PostBuildEvent>
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+    <SdkOutputFolder>/Users/evanbassett/Unity Projects/Cloud Repositories/LabworksBoneworksPort/Assets/_MarrowAssets/_Pallets/volx4.LabWorksBoneworksPort</SdkOutputFolder>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+    <SdkOutputFolder>C:\Users\evrom\Unity Projects\LabworksBoneworksPort\Assets\_MarrowAssets\_Pallets\volx4.LabWorksBoneworksPort</SdkOutputFolder>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+    <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)/_$(AssemblyName).txt"</PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+    <PostBuildEvent>copy /Y "$(TargetDir)$(AssemblyName).dll" "$(SdkOutputFolder)\_$(AssemblyName).txt"</PostBuildEvent>
   </PropertyGroup>
 
 </Project>
