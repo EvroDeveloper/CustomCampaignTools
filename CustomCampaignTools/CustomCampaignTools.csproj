@@ -133,7 +133,6 @@
 
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT' And '$(SkipModInstall)' != 'true'">
     <PostBuildEvent>copy /Y "$(TargetDir)$(AssemblyName).dll" "$(BONELAB_DIR)\Mods\$(AssemblyName).dll"</PostBuildEvent>
-    <PostBuildEvent>copy /Y "$(TargetDir)$(AssemblyName).dll" "$(MSBuildProjectDirectory)\..\Mod Staging\Mods\$(AssemblyName).dll"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition="'$(OS)' != 'Windows_NT' And '$(SkipModInstall)' != 'true'">
     <PostBuildEvent>cp "$(TargetDir)$(AssemblyName).dll" "$(BONELAB_DIR)/Mods/$(AssemblyName).dll"</PostBuildEvent>

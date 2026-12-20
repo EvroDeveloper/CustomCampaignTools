@@ -29,7 +29,7 @@ public static class FadeLoader
         _loadInProgress = true;
 
         Spawnable fadeoutVfx = MarrowSettings.RuntimeInstance.DefaultFadeoutVfx.ToSpawnable();
-        AssetSpawner.Register(fadeoutVfx);
+        yield return new AwaitTask(AssetSpawner.RegisterAsync(fadeoutVfx.crateRef.Barcode));
         yield return new AwaitTask<Poolee>(AssetSpawner.SpawnAsync(fadeoutVfx, Vector3.zero, Quaternion.identity, new(Vector3.one), null, true, new()));
 
         yield return new WaitForSeconds(2);
